@@ -1,0 +1,3 @@
+disease_A,disease_B,shared_genes,d_AA,d_BB,d_AB,separation_sAB,interpretation
+Breast cancer,Ovarian cancer,8,1,1.0,0.628,-0.372,overlapping (s < 0)
+Breast cancer,Alzheimer's disease,0,1,1.071,1.846,0.81,separated (s >= 0)

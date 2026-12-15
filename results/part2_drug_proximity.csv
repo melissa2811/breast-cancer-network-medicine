@@ -1,0 +1,9 @@
+drug,targets,closest_distance_dc,random_mean,z_score,proximal (z < -0.15)
+Tamoxifen,"ESR1, ESR2",0.5,1.4,-2.76,yes
+Letrozole,CYP19A1,1.0,1.67,-1.23,yes
+Trastuzumab,ERBB2,0.0,1.39,-2.54,yes
+Lapatinib,"EGFR, ERBB2",0.5,1.23,-2.12,yes
+Palbociclib,"CDK4, CDK6",1.0,1.56,-1.58,yes
+Alpelisib,PIK3CA,0.0,1.39,-2.51,yes
+Olaparib,"PARP1, PARP2",1.0,1.64,-1.89,yes
+Donepezil (control),ACHE,2.0,1.92,0.2,no

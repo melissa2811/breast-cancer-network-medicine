@@ -1,0 +1,65 @@
+% ==============================================================================
+\section{Network Medicine}
+% ==============================================================================
+All analyses used the human protein--protein interactome from STRING v12 (\url{https://string-db.org}, retrieved Dec 15, 2026), keeping high-confidence interactions (combined score $\geq 0.7$). The largest connected component contains \textbf{15,882 proteins and 236,712 interactions}. Breast cancer was represented by 25 established genes: germline risk genes (\texttt{BRCA1}, \texttt{BRCA2}, \texttt{PALB2}, \texttt{CHEK2}, \texttt{ATM}, \texttt{TP53}, \texttt{PTEN}, \texttt{CDH1}, \texttt{STK11}, \texttt{BARD1}, \texttt{RAD51C}, \texttt{RAD51D}) and frequently altered tumor drivers and receptors (\texttt{PIK3CA}, \texttt{AKT1}, \texttt{ERBB2}, \texttt{ESR1}, \texttt{PGR}, \texttt{GATA3}, \texttt{MAP3K1}, \texttt{CCND1}, \texttt{MYC}, \texttt{FOXA1}, \texttt{KMT2C}, \texttt{RB1}, \texttt{NF1}). Analyses were implemented in Python (\textit{NetworkX}); code and result tables are available at \url{https://github.com/melissa2811/breast-cancer-network-medicine} (\texttt{network\_medicine.py}, \texttt{network\_proximity.py}).
+
+\subsection{Disease Module}
+\textbf{Module significance:} All 25 genes mapped to the interactome and formed a \textbf{single connected module} (largest connected component, LCC $= 25$). Across 1,000 random gene sets of equal size, the mean LCC was only 1.45 ($z = 38.8$, empirical $p < 0.001$), confirming that breast cancer genes cluster in a specific neighborhood of the interactome rather than being scattered at random (\textbf{Figure~\ref{fig:module_lcc}}).
+
+\textbf{Module structure:} To characterize the module, the 25 seed genes were expanded with the 30 strongest STRING interactors, giving a local network of \textbf{55 genes and 618 interactions} (density 0.42, average clustering 0.74; \textbf{Figure~\ref{fig:network}}). The main hubs (highest degree) were \texttt{BRCA1} (49), \texttt{BRCA2} (44), \texttt{TP53} (42), \texttt{ATM} (41), and \texttt{PALB2} (36), while \texttt{TP53} had the highest betweenness (0.139), acting as the main bridge between functional groups. Two genes outside the seed list, \texttt{MSH2} and \texttt{FANCD2}, ranked among the top ten hubs. Louvain community detection (modularity 0.26) identified three sub-modules, each supported by STRING functional enrichment: \textbf{(1)} a 26-gene DNA double-strand break repair module (\texttt{BRCA2}, \texttt{PALB2}, \texttt{ATM}, \texttt{CHEK2}, RAD51 paralogs, Fanconi anemia genes; KEGG \textit{Homologous recombination}, FDR $= 3.6 \times 10^{-39}$); \textbf{(2)} a 23-gene growth and hormone-signaling module (\texttt{ESR1}, \texttt{PGR}, \texttt{ERBB2}, \texttt{PIK3CA}, \texttt{AKT1}, \texttt{TP53}, \texttt{BRCA1}; KEGG \textit{Breast cancer}, FDR $= 9.5 \times 10^{-18}$); and \textbf{(3)} a 6-gene mismatch repair module (\texttt{MLH1}, \texttt{MSH2}, \texttt{MSH6}, \texttt{PMS2}; KEGG \textit{Mismatch repair}, FDR $= 3.0 \times 10^{-12}$).
+
+\subsection{Disease Separation}
+Network separation between two disease modules $A$ and $B$ was computed as $s_{AB} = \langle d_{AB} \rangle - \frac{1}{2}\left(\langle d_{AA} \rangle + \langle d_{BB} \rangle\right)$, where $\langle d \rangle$ is the mean shortest distance from each gene to the nearest gene of the other (or same) set; $s_{AB} < 0$ indicates overlapping modules and $s_{AB} > 0$ topologically separated ones. Breast cancer was compared with \textbf{ovarian cancer} (18 genes, all forming one module, $z = 35.2$), expected to be related, and \textbf{Alzheimer's disease} (14 genes, LCC $= 13$, $z = 29.3$), expected to be unrelated. Breast and ovarian cancer share 8 genes and \textbf{overlap} in the interactome ($\langle d_{AB} \rangle = 0.63$, $s_{AB} = -0.37$), consistent with the hereditary breast--ovarian cancer syndrome driven by \texttt{BRCA1}/\texttt{BRCA2}, \texttt{PALB2}, and \texttt{RAD51C}/\texttt{D}. In contrast, breast cancer and Alzheimer's disease share no genes and are clearly \textbf{separated} ($\langle d_{AB} \rangle = 1.85$, $s_{AB} = +0.81$).
+
+\subsection{Disease--Drug Proximity}
+For each drug, the closest distance $d_c$ is the mean shortest-path distance from each drug target to the nearest breast cancer gene. Significance was assessed against 1,000 random target sets matched by degree (bins of $\geq 100$ proteins), and drugs with $z < -0.15$ were considered proximal. Seven approved breast cancer drugs were tested, with the Alzheimer's drug donepezil as a negative control (\textbf{Table~\ref{tab:proximity}}, \textbf{Figure~\ref{fig:proximity}}). \textbf{All seven breast cancer drugs were proximal} to the module ($z$ from $-1.23$ to $-2.76$), whereas donepezil was not ($z = +0.20$). For tamoxifen, trastuzumab, and alpelisib this is partly expected, since their targets (\texttt{ESR1}, \texttt{ERBB2}, \texttt{PIK3CA}) are themselves module genes ($d_c = 0$--$0.5$). The more informative results are olaparib, palbociclib, and letrozole: their targets (\texttt{PARP1}/\texttt{2}, \texttt{CDK4}/\texttt{6}, \texttt{CYP19A1}) are not breast cancer genes, yet lie one step from the module and closer than random ($z = -1.89$, $-1.58$, $-1.23$), matching their clinical use in \texttt{BRCA}-mutated, $\text{HR}^+$, and postmenopausal $\text{ER}^+$ disease, respectively.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \caption{Proximity of drug targets to the breast cancer module (STRING v12, 1,000 degree-matched randomizations).}
+    \label{tab:proximity}
+    \begin{tabular}{@{} l l c c c c @{}}
+        \toprule
+        \textbf{Drug} & \textbf{Targets} & \textbf{$d_c$} & \textbf{Random mean} & \textbf{$z$-score} & \textbf{Proximal} \\
+        \midrule
+        Tamoxifen & \texttt{ESR1}, \texttt{ESR2} & 0.5 & 1.40 & $-2.76$ & yes \\
+        Trastuzumab & \texttt{ERBB2} & 0.0 & 1.39 & $-2.54$ & yes \\
+        Alpelisib & \texttt{PIK3CA} & 0.0 & 1.39 & $-2.51$ & yes \\
+        Lapatinib & \texttt{EGFR}, \texttt{ERBB2} & 0.5 & 1.23 & $-2.12$ & yes \\
+        Olaparib & \texttt{PARP1}, \texttt{PARP2} & 1.0 & 1.64 & $-1.89$ & yes \\
+        Palbociclib & \texttt{CDK4}, \texttt{CDK6} & 1.0 & 1.56 & $-1.58$ & yes \\
+        Letrozole & \texttt{CYP19A1} & 1.0 & 1.67 & $-1.23$ & yes \\
+        Donepezil (control) & \texttt{ACHE} & 2.0 & 1.92 & $+0.20$ & no \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, height=4.0cm, keepaspectratio]{network.png}
+        \caption{Breast cancer module (55 genes) colored by Louvain community; black border = seed gene.}
+        \label{fig:network}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, height=4.0cm, keepaspectratio]{part2_module_lcc.png}
+        \caption{Observed LCC ($= 25$) vs.\ 1,000 random gene sets.}
+        \label{fig:module_lcc}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, height=4.0cm, keepaspectratio]{part2_drug_proximity.png}
+        \caption{Drug--module proximity $z$-scores.}
+        \label{fig:proximity}
+    \end{subfigure}
+    \caption{Network medicine analysis of breast cancer in the STRING v12 human interactome.}
+    \label{fig:netmed}
+\end{figure}
+
+\textbf{Limitations:} Disease genes were curated from well-established literature rather than a scored gene--disease database, and the random baseline for module size was not degree-preserving; because well-studied cancer genes tend to be network hubs (and STRING includes text-mining evidence), module $z$-scores are likely inflated. The separation and proximity results, which compare diseases and drugs within the same network, are less affected by this bias.

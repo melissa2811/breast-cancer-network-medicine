@@ -1,0 +1,4 @@
+disease,genes_in_interactome,module_size_LCC,random_LCC_mean,z_score,p_value
+Breast cancer,25,25,1.45,38.83,0.001
+Ovarian cancer,18,18,1.24,35.19,0.001
+Alzheimer's disease,14,13,1.17,29.34,0.001
