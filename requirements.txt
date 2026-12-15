@@ -1,0 +1,4 @@
+requests
+pandas
+networkx>=3.0
+matplotlib

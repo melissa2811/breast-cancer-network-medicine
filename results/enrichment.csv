@@ -1,0 +1,10 @@
+community,source,term,genes_in_term,fdr
+1,KEGG,Homologous recombination,17,3.6e-39
+1,Process,DNA repair,26,5.2e-38
+1,Process,Double-strand break repair,20,3.0e-31
+2,KEGG,Breast cancer,12,9.5e-18
+2,KEGG,Bladder cancer,9,3.3e-17
+2,KEGG,Melanoma,10,3.5e-17
+3,KEGG,Mismatch repair,5,3.0e-12
+3,Process,Mismatch repair,5,2.9e-10
+3,Process,Somatic hypermutation of immunoglobulin genes,4,1.3e-08
